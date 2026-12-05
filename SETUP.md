@@ -20,11 +20,11 @@ they come inside the mamba environments below.
 - Restart WSL (`wsl --shutdown`, then open Ubuntu again) so the limits apply.
 - Confirm inside Ubuntu: `free -h` should show about 5 GB total.
 
-## 2. Mambaforge (inside WSL2 Ubuntu, once)
+## 2. Miniforge3 (inside WSL2 Ubuntu, once)
 
 ```bash
-curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh
-bash Mambaforge-Linux-x86_64.sh -b -p ~/mambaforge
+curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+bash Miniforge3-Linux-x86_64.sh -b -p ~/mambaforge
 ~/mambaforge/bin/mamba init bash
 exec bash
 ```
