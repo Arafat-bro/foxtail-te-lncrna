@@ -191,6 +191,13 @@ scripts/06_te_overlap.sh  bedtools TE overlap classification
 scripts/07_counts.sh      featureCounts count matrix
 scripts/08_deseq2.R       DESeq2 contrasts and interaction test
 scripts/09_figures.R      Figures 1-5 (theme_pub + 300 DPI TIFF export)
+scripts/kaggle/           Kaggle builders and helpers (build_kaggle.py, build_chunk1.py, download/upload, log fetch)
 docs/methods_skeleton.md  Methods section skeleton
+docs/SETUP.md             Setup notes
+notebooks/colab/          Google Colab notebook + readme
+notebooks/kaggle/         Kaggle notebooks (v4 full batch, chunk 1) + readme; archive/ holds the superseded v3
+data/cpat/                CPAT hexamer table + trained model (.RData, local only)
+runs/v4/                  v4 full-batch run record (status, progress, logs, signed URLs, run table)
+runs/chunk1/              chunk 1 run record (monitor, run sheet, plan, status)
 run_all.sh                master driver for steps 00-07
 ```
