@@ -120,62 +120,6 @@ each step):
 ```bash
 bash run_all.sh
 ```
-
-Every script is idempotent: it skips outputs that already exist. Delete an output
-file to re-run that step. Logs go to `logs/` under the project root.
-
-## Day-by-day schedule
-
-| Day | Deliverable |
-| --- | --- |
-| 1 | WSL on E:, environments, references, index built, pilot BAM + GTF |
-| 2 | 12 h timepoint: 12 sorted BAMs |
-| 3 | 24 h timepoint: 12 more BAMs, MultiQC across 24 |
-| 4 | StringTie2, merge, CPC2, FEELnc, lncRNA GTF |
-| 5 | TE overlap classification, featureCounts matrix |
-| 6 | DESeq2 contrasts, Figures 1 and 3 |
-| 7 | Validation decision + begin Methods and Results draft, Figure 2 |
-| 8 | Interaction analysis, cis-proximity, enrichment, Figures 4-5 (+6 if validation) |
-| 9 | Full manuscript draft, figures compiled, supplementary tables |
-| 10 | Polish, bioRxiv preprint upload, BMC Plant Biology submission |
-
-## Day-1 go/no-go gates
-
-- HISAT2 index for *S. italica* v2.2 builds in less than 4 GB RAM under the WSL2
-  5 GB cap.
-- One pilot SRA sample downloads, trims, aligns, and produces a sorted BAM
-  end to end.
-- StringTie2 runs on the pilot BAM and emits a non-trivial GTF.
-
-If any gate fails, stop and reassess. All three failing together probably means
-hardware is the limit, and a lighter crop/pathogen system should be chosen
-before day 2.
-
-## Disk usage
-
-| Stage | Change | Running total |
-| --- | --- | --- |
-| References + index | +5 GB | 5 GB |
-| 24 raw fastq | +50 GB | 55 GB |
-| 24 trimmed | +40 GB, delete 50 GB raw | 45 GB |
-| 24 BAMs | +100 GB | 145 GB |
-| Counts + DE + figures | +2 GB, delete 95 GB BAMs | 52 GB |
-| Validation (optional) | +150 GB peak, stream and delete | under 200 GB |
-
-**Rule: run `df -h ~/foxtail_te` at the end of every day. Below 100 GB free,
-pause and clean.**
-
-## Target journal
-
-- Primary: BMC Plant Biology (same journal as Han et al. 2026; methods will
-  match and reviewers will likely be sympathetic to a reanalysis angle).
-- Backup: Frontiers in Plant Science.
-- Others: Functional & Integrative Genomics; International Journal of Molecular
-  Sciences.
-
-Figures use a standardized theme (Arial 10 pt, no gridlines, thin axes) and are
-exported at 300 DPI TIFF, 85 mm or 170 mm wide for BMC format.
-
 ## Repository layout
 
 ```
